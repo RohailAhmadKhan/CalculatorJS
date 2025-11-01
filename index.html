@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Expandable Calculator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f1f3f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .calculator {
+        background: #fff;
+        width: 320px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .display {
+        background: #222;
+        color: #0ff;
+        font-size: 2rem;
+        text-align: right;
+        padding: 1rem;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        padding: 10px;
+      }
+
+      button {
+        padding: 15px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #e6e9ef;
+        transition: all 0.2s;
+      }
+
+      button:hover {
+        background: #d0d5dc;
+      }
+
+      .equals {
+        background: #007bff;
+        color: white;
+      }
+
+      .equals:hover {
+        background: #006ae6;
+      }
+
+      .expand-toggle {
+        text-align: center;
+        padding: 10px;
+        cursor: pointer;
+        background: #007bff;
+        border-radius: 8px;
+        margin-left: 12px;
+        margin-bottom: 10px;
+        color: white;
+        font-size: 1.2rem;
+      }
+
+      /* Hidden advanced panel */
+      #expand-checkbox {
+        display: none;
+      }
+
+      .advanced {
+        max-height: 0;
+        overflow: hidden;
+        background: #f9fafc;
+        transition: max-height 0.3s ease;
+      }
+
+      #expand-checkbox:checked ~ .advanced {
+        max-height: 300px;
+      }
+
+      .advanced .buttons {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <div
+        class="display"
+        id="display"
+      >
+        0
+      </div>
+
+      <div class="buttons basic">
+        <!-- Row 1 -->
+        <button>C</button>
+        <button>(</button>
+        <button>)</button>
+        <button>/</button>
+
+        <!-- Row 2 -->
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>*</button>
+
+        <!-- Row 3 -->
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>-</button>
+
+        <!-- Row 4 -->
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>+</button>
+
+        <!-- Row 5 -->
+        <button>0</button>
+        <button>.</button>
+        <button class="equals">=</button>
+      </div>
+
+      <label
+        class="expand-toggle"
+        for="expand-checkbox"
+        >▶ More</label
+      >
+      <input
+        type="checkbox"
+        id="expand-checkbox"
+        hidden
+      />
+
+      <div class="advanced">
+        <div class="buttons">
+          <button>x²</button><button>xʸ</button><button>√</button
+          ><button>∛</button> <button>sin</button><button>cos</button
+          ><button>tan</button><button>π</button> <button>log</button
+          ><button>ln</button><button>e</button><button>exp</button>
+        </div>
+      </div>
+    </div>
+    <script src="calc.js"></script>
+  </body>
+</html>
